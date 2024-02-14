@@ -1,4 +1,4 @@
-# Lab 5 Report - The Brain: Microcontrollers *****Incomplete***
+# Lab 6 Report - Moving with Purpose: Sensing and Mobility *****Incomplete***
 
 Group members:
 * Anastasia Myers

@@ -39,8 +39,8 @@ Date: 2/22/2024
 ## Results
 
 ### Part 1 - Learn to Listen
-a. What is the resolution of this sensing system?
-b. Try to move your obstacle by a millimeter and determine qualitatively how precise it is.
+- What is the resolution of this sensing system?
+- Try to move your obstacle by a millimeter and determine qualitatively how precise it is.
 
 
 ## Discussion

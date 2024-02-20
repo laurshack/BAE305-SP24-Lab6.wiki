@@ -30,6 +30,7 @@ The purpose of this lab was to introduce ultrasonic sensors, and the use of H-br
 ![image](https://github.com/laurshack/BAE305-SP24-Lab6/assets/156240511/835200f0-72ad-4e2d-8185-e4125e8a54f5)
 
 3. Program an algorithm to read the distance of an object from the sensor using the code below: 
+
 ( https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1)
 
 ``` c++
@@ -77,6 +78,10 @@ void loop() {
 
 
 2. Write a program to control the movement of the motors.
+
+Program used 
+
+( https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v40/circuit-5b-remote-controlled-robot)
 
 ``` c++
 
@@ -395,5 +400,6 @@ Questions: What is the minimum speed number for the motors to move forward? 30
 
 
 ## Conclusion
+
 
 

@@ -97,9 +97,7 @@ String distance;
 /********************************************************************************/
 void setup()
 {
-  pinMode(switchPin, INPUT_PULLUP);   //set this as a pullup to sense whether the switch is flipped
 
-  //set the motor control pins as outputs
   pinMode(AIN1, OUTPUT);
   pinMode(AIN2, OUTPUT);
   pinMode(PWMA, OUTPUT);
@@ -108,9 +106,8 @@ void setup()
   pinMode(BIN2, OUTPUT);
   pinMode(PWMB, OUTPUT);
 
-  Serial.begin(9600);           //begin serial communication with the computer
+  Serial.begin(9600);          
 
-  //prompt the user to enter a command
   Serial.println("Enter a direction followed by a distance.");
   Serial.println("f = forward, b = backward, r = turn right, l = turn left");
   Serial.println("Example command: f 50");
@@ -120,55 +117,54 @@ void setup()
 void loop()
 {
   if (digitalRead(7) == LOW)
-  {                                                     //if the switch is in the ON position
-    if (Serial.available() > 0)                         //if the user has sent a command to the RedBoard
+  {                                                     
+    if (Serial.available() > 0)                         
     {
-      botDirection = Serial.readStringUntil(' ');       //read the characters in the command until you reach the first space
-      distance = Serial.readStringUntil(' ');           //read the characters in the command until you reach the second space
+      botDirection = Serial.readStringUntil(' ');       
+      distance = Serial.readStringUntil(' ');           
 
-      //print the command that was just received in the serial monitor
       Serial.print(botDirection);
       Serial.print(" ");
       Serial.println(distance.toInt());
 
-      if (botDirection == "f")                         //if the entered direction is forward
+      if (botDirection == "f")                         
       {
-        rightMotor(200);                                //drive the right wheel forward
-        leftMotor(200);                                 //drive the left wheel forward
-        delay(driveTime * distance.toInt());            //drive the motors long enough travel the entered distance
-        rightMotor(0);                                  //turn the right motor off
-        leftMotor(0);                                   //turn the left motor off
+        rightMotor(200);                               
+        leftMotor(200);                                 
+        delay(driveTime * distance.toInt());           
+        rightMotor(0);                                  
+        leftMotor(0);                                  
       }
-      else if (botDirection == "b")                    //if the entered direction is backward
+      else if (botDirection == "b")                    
       {
-        rightMotor(-200);                               //drive the right wheel forward
-        leftMotor(-200);                                //drive the left wheel forward
-        delay(driveTime * distance.toInt());            //drive the motors long enough travel the entered distance
-        rightMotor(0);                                  //turn the right motor off
-        leftMotor(0);                                   //turn the left motor off
+        rightMotor(-200);                              
+        leftMotor(-200);                               
+        delay(driveTime * distance.toInt());           
+        rightMotor(0);                                  
+        leftMotor(0);                                  
       }
-      else if (botDirection == "r")                     //if the entered direction is right
+      else if (botDirection == "r")                     
       {
-        rightMotor(-200);                               //drive the right wheel forward
-        leftMotor(255);                                 //drive the left wheel forward
-        delay(turnTime * distance.toInt());             //drive the motors long enough turn the entered distance
-        rightMotor(0);                                  //turn the right motor off
-        leftMotor(0);                                   //turn the left motor off
+        rightMotor(-200);                               
+        leftMotor(255);                                 
+        delay(turnTime * distance.toInt());             
+        rightMotor(0);                                  
+        leftMotor(0);                                  
       }
-      else if (botDirection == "l")                   //if the entered direction is left
+      else if (botDirection == "l")                  
       {
-        rightMotor(255);                                //drive the right wheel forward
-        leftMotor(-200);                                //drive the left wheel forward
-        delay(turnTime * distance.toInt());             //drive the motors long enough turn the entered distance
-        rightMotor(0);                                  //turn the right motor off
-        leftMotor(0);                                   //turn the left motor off
+        rightMotor(255);                                
+        leftMotor(-200);                                
+        delay(turnTime * distance.toInt());             
+        rightMotor(0);                                  
+        leftMotor(0);                                   
       }
     }
   }
   else
   {
-    rightMotor(0);                                  //turn the right motor off
-    leftMotor(0);                                   //turn the left motor off
+    rightMotor(0);                                  
+    leftMotor(0);                                   
   }
 }
 /********************************************************************************/

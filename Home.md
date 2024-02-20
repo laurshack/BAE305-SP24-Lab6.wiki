@@ -32,7 +32,7 @@ The purpose of this lab was to introduce ultrasonic sensors, and the use of H-br
 3. Program an algorithm to read the distance of an object from the sensor using the code below: 
 ( https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1)
 
-```
+``` c++
 /*
  * HC-SR04 example sketch
  *
@@ -78,13 +78,162 @@ void loop() {
 
 2. Write a program to control the movement of the motors.
 
-```
+``` c++
+
 
 ```
 
 3. Adjust the code to move both motors at 3 different speeds. 
 
-```
+``` c++
+
+const int AIN1 = 13;           
+const int AIN2 = 12;           
+const int PWMA = 11;           
+
+const int PWMB = 10;           
+const int BIN2 = 9;           
+const int BIN1 = 8;         
+
+const int driveTime = 20;                              
+const int turnTime = 8;                                  
+
+const int trigPin = 6;
+const int echoPin = 7;
+
+float duration, distance; 
+
+String botDirection;         
+String speed;                  
+
+/********************************************************************************/
+void setup()
+{
+
+  //set the motor control pins as outputs
+  pinMode(AIN1, OUTPUT);
+  pinMode(AIN2, OUTPUT);
+  pinMode(PWMA, OUTPUT);
+
+  pinMode(BIN1, OUTPUT);
+  pinMode(BIN2, OUTPUT);
+  pinMode(PWMB, OUTPUT);
+
+  Serial.begin(9600);        
+
+  Serial.println("Enter a direction followed by a distance and a speed.");
+  Serial.println("f = forward, b = backward, r = turn right, l = turn left");
+  Serial.println("1 = low, 2 = medium, 3 = high");
+  Serial.println("Example command: f 1");
+
+  pinMode(trigPin, OUTPUT);  
+	pinMode(echoPin, INPUT);  
+}
+
+/********************************************************************************/
+void loop()
+{
+  if (true)
+  {                                                     
+    if (Serial.available() > 0)                         
+    {
+      botDirection = Serial.readStringUntil(' ');       
+      speed = Serial.readStringUntil(' ');             
+      Serial.print(botDirection);
+      Serial.print(" ");
+      Serial.println(speed);
+
+
+      int mSpeed = 0;
+      if (speed == "1") {
+        mSpeed = 100; // Set low speed
+      } else if (speed == "2") {
+        mSpeed = 150; // Set medium speed
+      } else if (speed == "3") {
+        mSpeed = 200; // Set high speed
+      }
+
+      
+
+
+      if (botDirection == "f")                         
+      {
+        rightMotor(mSpeed);                                
+        leftMotor(mSpeed);                                 
+        
+      }
+      else if (botDirection == "b")                   
+      {
+        rightMotor(-mSpeed);                               
+        leftMotor(-mSpeed);                                
+        
+      }
+      else if (botDirection == "r")                     
+      {
+        rightMotor(mSpeed);                               
+        leftMotor(-mSpeed);                                 
+        
+      }
+      else if (botDirection == "l")                 
+      {
+        rightMotor(-mSpeed);                               
+        leftMotor(mSpeed);                               
+        
+      }
+    }
+  }
+  else
+  {
+    rightMotor(0);                                  
+    leftMotor(0);                                  
+  }
+}
+/********************************************************************************/
+
+
+
+void rightMotor(int motorSpeed)                       
+{
+  if (motorSpeed > 0)                                 
+  {
+    digitalWrite(AIN1, HIGH);                         
+    digitalWrite(AIN2, LOW);                          
+  }
+  else if (motorSpeed < 0)                            
+  {
+    digitalWrite(AIN1, LOW);                          
+    digitalWrite(AIN2, HIGH);                         
+  }
+  else                                                
+  {
+    digitalWrite(AIN1, LOW);                          
+    digitalWrite(AIN2, LOW);                          
+  }
+  analogWrite(PWMA, abs(motorSpeed));                 
+}
+
+/********************************************************************************/
+void leftMotor(int motorSpeed)                        
+{
+  if (motorSpeed > 0)                                 
+  {
+    digitalWrite(BIN1, HIGH);                         
+    digitalWrite(BIN2, LOW);                         
+  }
+  else if (motorSpeed < 0)                            
+  {
+    digitalWrite(BIN1, LOW);                          
+    digitalWrite(BIN2, HIGH);                         
+  }
+  else                                                
+  {
+    digitalWrite(BIN1, LOW);                         
+    digitalWrite(BIN2, LOW);                          
+  }
+  analogWrite(PWMB, abs(motorSpeed));                 
+
+                          
+  }
 
 ```
 4. Adjust the code to move the robot left, right, and backwards. 

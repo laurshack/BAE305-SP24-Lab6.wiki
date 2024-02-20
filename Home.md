@@ -9,7 +9,7 @@ Date: 2/22/2024
 
 ## Summary
 
-The purpose of this lab was to introduce the ultrasonic sensor. In this case, the sensor is used on a robot to sense how far away obstacles are and therefore avoid collisions. We also learned how to use an H-bridge to connect the motor to the Arduino and to control its speed and direction. 
+The purpose of this lab was to introduce ultrasonic sensors, and the use of H-bridges to control motors. In this lab, we also worked with Arduino IDE to explore and operate these new components. The goal of this lab was to integrate the ultrasonic sensor and motors to create a mobile "robot" that would be capable of sensing obstacles and preventing collision. To begin, we created a working sensor that was capable of reporting how far away an object was from our robot. Followed by the attachment of wheels and creation of code which allowed the robot to move on command. The code for movement needed to provide the robot a direction and a speed. After this, the code was altered to include the ultrasonic sensor and make the robot stop if within 10 cm of an obstacle. The use of brush motors should be applicable for our final project as a cheap way to control the claw in our claw machine, especially being able to work with direction.
 
 
 ## Equipment

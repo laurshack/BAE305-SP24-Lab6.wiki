@@ -109,8 +109,6 @@ String speed;
 /********************************************************************************/
 void setup()
 {
-
-  //set the motor control pins as outputs
   pinMode(AIN1, OUTPUT);
   pinMode(AIN2, OUTPUT);
   pinMode(PWMA, OUTPUT);
@@ -146,11 +144,11 @@ void loop()
 
       int mSpeed = 0;
       if (speed == "1") {
-        mSpeed = 100; // Set low speed
+        mSpeed = 100; 
       } else if (speed == "2") {
-        mSpeed = 150; // Set medium speed
+        mSpeed = 150; 
       } else if (speed == "3") {
-        mSpeed = 200; // Set high speed
+        mSpeed = 200; 
       }
 
       

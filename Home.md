@@ -219,6 +219,10 @@ void leftMotor(int motorSpeed)
 
 3. Adjust the code to move both motors at 3 different speeds. 
 
+Program edited
+
+( https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v40/circuit-5b-remote-controlled-robot)
+
 ``` c++
 
 const int AIN1 = 13;           
@@ -363,14 +367,9 @@ void leftMotor(int motorSpeed)
   }
 
 ```
-4. Adjust the code to move the robot left, right, and backwards. 
-
-```
-
-```
 5. Adjust the code to incorporate the ultrasonic sensor so that the robot stops when within 10cm of an obstacle. 
 
-```
+```c++
 
 ```
 

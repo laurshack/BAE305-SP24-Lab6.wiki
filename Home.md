@@ -9,7 +9,7 @@ Date: 2/22/2024
 
 ## Summary
 
-The purpose of this lab was to introduce ultrasonic sensors, and the use of H-bridges to control motors. In this lab, we also worked with Arduino IDE to explore and operate these new components. The goal of this lab was to integrate the ultrasonic sensor and motors to create a mobile "robot" that would be capable of sensing obstacles and preventing collision. To begin, we created a working sensor that was capable of reporting how far away an object was from our robot. Followed by the attachment of wheels and creation of code which allowed the robot to move on command. The code for movement needed to provide the robot a direction and a speed. After this, the code was altered to include the ultrasonic sensor and make the robot stop if within 10 cm of an obstacle. The use of brush motors should be applicable for our final project as a cheap way to control the claw in our claw machine, especially being able to work with direction.
+The purpose of this lab was to introduce ultrasonic sensors, and the use of H-bridges to control motors. In this lab, we also worked with Arduino IDE to explore and operate these new components. The goal of this lab was to integrate the ultrasonic sensor and motors to create a mobile "robot" that would be capable of sensing obstacles and preventing collision. To begin, we created a working sensor that was capable of reporting how far away an object was from our robot. Followed by the attachment of wheels and creation of code which allowed the robot to move on command. The code for movement needed to provide the robot a direction and a speed. After this, the code was altered to include the ultrasonic sensor and make the robot stop if within 10 cm of an obstacle. The most challenging part of this lab was coding for the robot to stop when it sensed an obstacle. 
 
 
 ## Equipment
@@ -400,6 +400,10 @@ Questions: What is the minimum speed number for the motors to move forward? 30
 
 
 ## Conclusion
+
+This lab introduced us to three main components. The first component was the ultra sonic sensor, an ultra sonic sensor is a device which utilizes echolocation to determine the distance of an object from the sensor. The second component was an actuator, in our case an actuator is described as a device capable of converting electrical energy into mechanical motion. The third component is an H-bridge, in this lab, a H-bridge was used to control the speed and direction of our motors. We also worked with the provided motors in the sparkfun kit, the provided motors are brush motors.
+
+The main take-aways in this lab include the use of an H-Bridge to control a brush motor, the use of sensors within a system, and integration of different  codes. Working more with code helped us become more familiar with c++, along with the problem solving steps necessary to fix broken code. The ability to inputs within a system will be helpful for our final project because we intend to have the game start once a photoresistor has been covered with a "coin". Most importantly the use of brush motors should be applicable for our final project as a cheap way to control the claw in our claw machine. This will be necessary to move the claw back and forth.
 
 
 

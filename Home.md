@@ -74,8 +74,9 @@ void loop() {
 ### Part 2 - Move It
 1. Build the circuit below:
 
-![image](https://github.com/laurshack/BAE305-SP24-Lab6/assets/156240511/89fdc755-e06f-41cb-9e2e-fa860e47c16a)
-
+|![](https://github.com/laurshack/BAE305-SP24-Lab6/blob/main/Screenshot%202024-02-22%20131720.png)|
+|:---:|
+| Figure 2: Circuit 2 (via https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v40/circuit-5b-remote-controlled-robot) |
 
 2. Write a program to control the movement of the motors.
 

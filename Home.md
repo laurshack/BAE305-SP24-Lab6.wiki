@@ -392,7 +392,7 @@ Table 1 - Measured vs reported distances (measured from back of sensor)
 ## Discussion
 
 ### Part 1 - Learn to Listen
-- What is the resolution of this sensing system?
+What is the resolution of this sensing system?
 > This sensing system is not very precise. When the object was very close to the sensor, the measured distance was within a couple millimeters of the sensed distance, but as we moved the object farther away, the program became less accurate. This is shown in Table 1 above. 
 
 
@@ -403,7 +403,7 @@ What is the minimum speed number for the motors to move forward?
 
 ## Conclusion
 
-This lab introduced us to three main components. The first component was the ultra sonic sensor, a device which utilizes echolocation to determine the distance of an object from the sensor. The second component was an actuator; in our case an actuator is described as a device capable of converting electrical energy into mechanical motion. The third component is an H-bridge; in this lab, a H-bridge was used to control the speed and direction of our motors. We also worked with the provided motors in the sparkfun kit, the provided motors are brush motors.
+This lab introduced us to three main components. The first component was the ultra sonic sensor, a device which utilizes echolocation to determine the distance of an object from the sensor. The second component was an actuator; in our case an actuator is described as a device capable of converting electrical energy into mechanical motion. The third component is an H-bridge; in this lab, a H-bridge was used to control the speed and direction of our motors. We also worked with the provided motors in the Sparkfun kit, the provided motors are brush motors.
 
 The main take-aways in this lab include the use of an H-Bridge to control a brush motor, the use of sensors within a system, and integration of different  codes. Working more with code helped us become more familiar with C++, along with the problem solving steps necessary to fix broken code. The ability to inputs within a system will be helpful for our final project because we intend to have the game start once a photoresistor has been covered with a "coin". Most importantly the use of brush motors should be applicable for our final project as a cheap way to control the claw in our claw machine. This will be necessary to move the claw back and forth.
 

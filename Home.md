@@ -17,8 +17,8 @@ The purpose of this lab was to introduce ultrasonic sensors, and the use of H-br
 - Sparkfun Inventor's Kit
   - RedBoard
   - Ultrasonic sensor HC-SR04
-  - Dual TB6612FNG, H-Bridge Motor
-  - Two motors
+  - Dual TB6612FNG, H-Bridge Motor Driver
+  - Two gear motors
   - Optional: wheel for each motor 
 
 ## Testing, Design, and Methods

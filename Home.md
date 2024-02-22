@@ -27,7 +27,9 @@ The purpose of this lab was to introduce ultrasonic sensors, and the use of H-br
 1. Connect the RedBoard to a computer and the Arduino IDE.
 2. Connect the ultrasonic sensor to the RedBoard as shown below:
 
-![image](https://github.com/laurshack/BAE305-SP24-Lab6/assets/156240511/835200f0-72ad-4e2d-8185-e4125e8a54f5)
+|![image](https://github.com/laurshack/BAE305-SP24-Lab6/blob/main/Screenshot%202024-02-22%20132343.png)|
+|:---:|
+| *Figure 1.* Circuit 1 (via https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v40/circuit-3b-distance-sensor)
 
 3. Program an algorithm to read the distance of an object from the sensor using the code below: 
 
@@ -74,9 +76,9 @@ void loop() {
 ### Part 2 - Move It
 1. Build the circuit below:
 
-|![](https://github.com/laurshack/BAE305-SP24-Lab6/blob/main/Screenshot%202024-02-22%20131720.png)|
+|![image](https://github.com/laurshack/BAE305-SP24-Lab6/blob/main/Screenshot%202024-02-22%20131720.png)|
 |:---:|
-| Figure 2: Circuit 2 (via https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v40/circuit-5b-remote-controlled-robot) |
+| *Figure 2.* Circuit 2 (via https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v40/circuit-5b-remote-controlled-robot) |
 
 2. Write a program to control the movement of the motors.
 

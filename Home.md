@@ -396,7 +396,7 @@ Table 1 - Measured vs reported distances (measured from back of sensor)
 ### Part 2 - Move It
 
 What is the minimum speed number for the motors to move forward? 
->the minimum speed setting for the motors was 30. we were surprised that this number was not "1". After looking into it, this could be to a variety of factors, for example, when set to very low speeds the motor may not be capable of overcoming friction which will cause it to remain still. Another reason that the motor would not move could be that voltage drop across the H-bridge was too large, preventing electricity from reaching the motor. 
+>The minimum speed setting for the motors was 30. We were surprised that this number was not "1". After looking into it, this could be due to a variety of factors. For example, when set to very low speeds the motor may not be capable of overcoming friction which will cause it to remain still. Another reason that the motor would not move could be that voltage drop across the H-bridge was too large, preventing electricity from reaching the motor. 
 
 ## Conclusion
 

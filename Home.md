@@ -376,12 +376,7 @@ void leftMotor(int motorSpeed)
 
 ## Results
 
-
-## Discussion
-
-### Part 1 - Learn to Listen
-- What is the resolution of this sensing system?
-> This sensing system is not very precise. When the object was very close to the sensor, the measured distance was within a couple millimeters of the sensed distance, but as we moved the object farther away, the program became less accurate. 
+### Part 1
 
 Table 1 - Measured vs reported distances (measured from back of sensor)
 
@@ -392,6 +387,13 @@ Table 1 - Measured vs reported distances (measured from back of sensor)
 |   3.62                   |  6.3               |
 |   8.79                   |  9.7               |
 |   12.47                  |  13.5              |
+
+## Discussion
+
+### Part 1 - Learn to Listen
+- What is the resolution of this sensing system?
+> This sensing system is not very precise. When the object was very close to the sensor, the measured distance was within a couple millimeters of the sensed distance, but as we moved the object farther away, the program became less accurate. This is shown in Table 1 above. 
+
 
 ### Part 2 - Move It
 

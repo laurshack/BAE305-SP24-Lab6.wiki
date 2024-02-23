@@ -31,7 +31,7 @@ The purpose of this lab was to introduce ultrasonic sensors, and the use of H-br
 |:---:|
 | *Figure 1.* Circuit 1 (via https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v40/circuit-3b-distance-sensor)
 
-3. Program an algorithm to read the distance of an object from the sensor using the code below: 
+3. Program an algorithm to read the distance of an object from the sensor using the code below, ensuring that the pins used in the code align with those used for the circuit. 
 
 ( https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1)
 
@@ -74,7 +74,7 @@ void loop() {
 4. Use a ruler to test the accuracy of the algorithm. 
 
 ### Part 2 - Move It
-1. Build the circuit below, keeping the sensor circuit on the breadboard and excluding the switch. 
+1. Build the circuit below, keeping the sensor circuit on the breadboard and excluding the switch. The pins for the sensor can be changed to accommodate the additional circuit (i.e. move echo to pin 7 and trig to pin 6, as used for the code below)
 
 |![image](https://github.com/laurshack/BAE305-SP24-Lab6/blob/main/Screenshot%202024-02-22%20131720.png)|
 |:---:|

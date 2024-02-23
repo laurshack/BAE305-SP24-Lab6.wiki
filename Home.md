@@ -428,7 +428,7 @@ void loop()
   distance = (duration*.0343)/2;
   Serial.print("Distance: ");
   Serial.println(distance);
-  delay(100);
+  // delay(100); 
 
 
 

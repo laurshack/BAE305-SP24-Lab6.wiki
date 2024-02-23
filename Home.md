@@ -74,7 +74,7 @@ void loop() {
 4. Use a ruler to test the accuracy of the algorithm. 
 
 ### Part 2 - Move It
-1. Build the circuit below, keeping the sensor circuit on the breadboard and excluding the switch. The pins for the sensor can be changed to accommodate the additional circuit (i.e. move echo to pin 7 and trig to pin 6, as used for the code below)
+1. Build the circuit below, keeping the sensor circuit on the breadboard and excluding the switch. The pins for the sensor can be changed to accommodate the additional circuit (i.e. move echo to pin 6 and trig to pin 5, as used for the code for step 5)
 
 |![image](https://github.com/laurshack/BAE305-SP24-Lab6/blob/main/Screenshot%202024-02-22%20131720.png)|
 |:---:|
@@ -262,8 +262,8 @@ void setup()
   Serial.println("1 = low, 2 = medium, 3 = high");
   Serial.println("Example command: f 1");
 
-  pinMode(trigPin, OUTPUT);  
-	pinMode(echoPin, INPUT);  
+  // pinMode(trigPin, OUTPUT);  
+  // pinMode(echoPin, INPUT);  
 }
 
 /********************************************************************************/
@@ -373,6 +373,165 @@ void leftMotor(int motorSpeed)
 5. Adjust the code to incorporate the ultrasonic sensor so that the robot stops when within 10cm of an obstacle. 
 
 ```c++
+
+const int AIN1 = 13;           
+const int AIN2 = 12;           
+const int PWMA = 11;           
+
+const int PWMB = 10;           
+const int BIN2 = 9;           
+const int BIN1 = 8;  
+
+const int trigPin = 5;
+const int echoPin = 6;       
+
+const int driveTime = 20;                              
+const int turnTime = 8;                                  
+
+float duration, distance; 
+
+String botDirection;         
+String speed;                  
+
+/********************************************************************************/
+void setup()
+{
+  pinMode(AIN1, OUTPUT);
+  pinMode(AIN2, OUTPUT);
+  pinMode(PWMA, OUTPUT);
+
+  pinMode(BIN1, OUTPUT);
+  pinMode(BIN2, OUTPUT);
+  pinMode(PWMB, OUTPUT);
+
+  Serial.begin(9600);        
+
+  Serial.println("Enter a direction followed by a distance and a speed.");
+  Serial.println("f = forward, b = backward, r = turn right, l = turn left");
+  Serial.println("1 = low, 2 = medium, 3 = high");
+  Serial.println("Example command: f 1");
+
+  pinMode(trigPin, OUTPUT);  
+  pinMode(echoPin, INPUT);  
+}
+
+/********************************************************************************/
+void loop()
+{
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH);
+  distance = (duration*.0343)/2;
+  Serial.print("Distance: ");
+  Serial.println(distance);
+  delay(100);
+
+
+
+  if (distance > 10)
+  {                                                     
+    if (Serial.available() > 0)                         
+    {
+      botDirection = Serial.readStringUntil(' ');       
+      speed = Serial.readStringUntil(' ');             
+      Serial.print(botDirection);
+      Serial.print(" ");
+      Serial.println(speed);
+
+
+      int mSpeed = 0;
+      if (speed == "1") {
+        mSpeed = 100; 
+      } else if (speed == "2") {
+        mSpeed = 150; 
+      } else if (speed == "3") {
+        mSpeed = 200; 
+      }
+
+      
+
+
+      if (botDirection == "f")                         
+      {
+        rightMotor(mSpeed);                                
+        leftMotor(mSpeed);                                 
+        
+      }
+      else if (botDirection == "b")                   
+      {
+        rightMotor(-mSpeed);                               
+        leftMotor(-mSpeed);                                
+        
+      }
+      else if (botDirection == "r")                     
+      {
+        rightMotor(mSpeed);                               
+        leftMotor(-mSpeed);                                 
+        
+      }
+      else if (botDirection == "l")                 
+      {
+        rightMotor(-mSpeed);                               
+        leftMotor(mSpeed);                               
+        
+      }
+    }
+  }
+  else
+  {
+    rightMotor(0);                                  
+    leftMotor(0);                                  
+  }
+}
+/********************************************************************************/
+
+void rightMotor(int motorSpeed)                       
+{
+  if (motorSpeed > 0)                                 
+  {
+    digitalWrite(AIN1, HIGH);                         
+    digitalWrite(AIN2, LOW);                          
+  }
+  else if (motorSpeed < 0)                            
+  {
+    digitalWrite(AIN1, LOW);                          
+    digitalWrite(AIN2, HIGH);                         
+  }
+  else                                                
+  {
+    digitalWrite(AIN1, LOW);                          
+    digitalWrite(AIN2, LOW);                          
+  }
+  analogWrite(PWMA, abs(motorSpeed));                 
+}
+
+/********************************************************************************/
+void leftMotor(int motorSpeed)                        
+{
+  if (motorSpeed > 0)                                 
+  {
+    digitalWrite(BIN1, HIGH);                         
+    digitalWrite(BIN2, LOW);                         
+  }
+  else if (motorSpeed < 0)                            
+  {
+    digitalWrite(BIN1, LOW);                          
+    digitalWrite(BIN2, HIGH);                         
+  }
+  else                                                
+  {
+    digitalWrite(BIN1, LOW);                         
+    digitalWrite(BIN2, LOW);                          
+  }
+  analogWrite(PWMB, abs(motorSpeed));                 
+
+                          
+  }
+
 
 ```
 

@@ -74,7 +74,7 @@ void loop() {
 4. Use a ruler to test the accuracy of the algorithm. 
 
 ### Part 2 - Move It
-1. Build the circuit below:
+1. Build the circuit below. Do not include the switch.
 
 |![image](https://github.com/laurshack/BAE305-SP24-Lab6/blob/main/Screenshot%202024-02-22%20131720.png)|
 |:---:|

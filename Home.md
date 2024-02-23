@@ -1,4 +1,4 @@
-# Lab 6 Report - Moving with Purpose: Sensing and Mobility *****Incomplete***
+# Lab 6 Report - Moving with Purpose: Sensing and Mobility
 
 Group members:
 * Anastasia Myers

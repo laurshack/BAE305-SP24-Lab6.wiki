@@ -550,6 +550,10 @@ Table 1 - Measured vs reported distances (measured from back of sensor)
 |   8.79                   |  9.7               |
 |   12.47                  |  13.5              |
 
+### Part 2
+
+For the final circuit and code in part 2, a distance greater than 10cm from the sensor results in the motors running based on the given input (i.e. F 1 for a forward low speed). For a distance less than 10cm, the motors stop, which would allow the robot to stop before hitting an object in front of it. One thing to note is that this code will only effectively stop the motors when the obstacle is in front of the sensor, so if there is an obstacle behind the robot and it is going backward, the robot may still crash unless there is a back-facing sensor. Additionally, this particular code stops the motors from running in any direction when the obstacle is in front of the sensor, so the motors will stop running backwards even if the obstacle is in front.
+
 ## Discussion
 
 ### Part 1 - Learn to Listen
